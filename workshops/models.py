@@ -20,15 +20,11 @@ class Classroom(models.Model):
           verbose_name_plural = "Salones/Laboratorios"
 
 
-class Instructor(models.Model):
-     pass
-
 class Workshop(models.Model):
     name = models.CharField("Nombre", max_length=100)
     description = models.TextField("Descripción")
     # instructor = models.CharField(max_length=100)
     capacity = models.IntegerField("Capacidad")
-
     classroom = models.ForeignKey(Classroom, 
                                 related_name="workshops", 
                                 on_delete=models.SET_NULL, 
